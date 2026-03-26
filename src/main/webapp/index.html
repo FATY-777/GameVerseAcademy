@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GameVerse Academy Login</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#0f1115;
+    color:white;
+}
+
+.container{
+    width:380px;
+    margin:100px auto;
+}
+
+h2{
+    font-weight:normal;
+    margin-bottom:25px;
+}
+
+label{
+    font-size:12px;
+    color:#9ea3ad;
+}
+
+input[type=text],
+input[type=password]{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    margin-bottom:15px;
+    border-radius:6px;
+    border:none;
+    background:#e5e7eb;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:6px;
+    background:#f4a21b;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#e8960f;
+}
+
+.cancel-btn{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:6px;
+    border:1px solid #444;
+    background:transparent;
+    color:#aaa;
+}
+
+.options{
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.options a{
+    color:#f4a21b;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>You need to <b>log in</b> before continuing.</h2>
+
+<form action="LoginController" method="POST">
+
+<label>EMAIL OR USERNAME</label>
+<input type="text" name="uname" placeholder="admin@gameverseacademy.ma" required>
+
+<label>PASSWORD</label>
+<input type="password" name="psw" required>
+
+<div class="options">
+    <input type="checkbox"> Remember me
+</div>
+
+<div class="options">
+    Forgot your <a href="#">Password?</a>
+</div>
+
+<button class="login-btn" type="submit">LOG IN</button>
+
+<button class="cancel-btn" type="button">Cancel</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
