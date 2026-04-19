@@ -5,10 +5,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBUtil {
-    private static final String URL =
-            "jdbc:postgresql://dpg-d6mq06f5r7bs73cjpo8g-a.frankfurt-postgres.render.com:5432/gameverseacademy";
-    private static final String USER = "gameverseacademy_user";
-    private static final String PASSWORD = "I6vhcebz8OGylURc53VP9qSfalFDmPZG";
+    private static final String URL = "jdbc:postgresql://localhost:5432/gameverseacademy";
+    private static final String USER = "postgres";
+    private static final String PASSWORD = "admin123";
 
     static {
         try {

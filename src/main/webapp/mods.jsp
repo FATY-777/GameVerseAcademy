@@ -2,6 +2,7 @@
          pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="ma.ac.esi.gameverseacademy.model.Mod" %>
+<%@ page import="ma.ac.esi.gameverseacademy.model.User" %>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -10,7 +11,6 @@
 <title>GameVerse Academy — Mods</title>
 
 <style>
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -26,7 +26,36 @@ body {
 
 h1 {
     margin-bottom: 30px;
-    color : black;
+    color: black;
+}
+
+.user-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 12px 16px;
+    background: #1E293B;
+    border-radius: 10px;
+}
+
+.user-info {
+    font-size: 14px;
+    color: white;
+}
+
+.logout-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
 }
 
 /* GRID */
@@ -85,8 +114,27 @@ h1 {
     margin-top: 10px;
     font-size: 12px;
     color: #94A3B8;
+    margin-bottom: 15px;
 }
 
+.review-link {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.review-link:hover {
+    background: #1d4ed8;
+}
+
+.empty-message {
+    color: black;
+    font-size: 16px;
+}
 </style>
 
 </head>
@@ -96,45 +144,60 @@ h1 {
 <div class="container">
     <h1>🎮 Mods disponibles</h1>
 
-    <% List<Mod> mods = (List<Mod>) request.getAttribute("mods"); %>
+    <%
+    User connectedUser = (User) session.getAttribute("user");
+    %>
+
+    <div class="user-bar">
+       <div class="user-info">
+          👤
+          <%= connectedUser != null
+              ? connectedUser.getEmail() + " (" + connectedUser.getRole() + ")"
+              : "Visiteur" %>
+       </div>
+
+       <form action="<%= request.getContextPath() %>/LogoutController" method="post" style="margin:0;">
+           <button type="submit" class="logout-btn">Déconnexion</button>
+       </form>
+   </div>
+
+    <%
+        List<Mod> mods = (List<Mod>) request.getAttribute("mods");
+    %>
 
     <div class="grid">
 
-    <% for (Mod mod : mods) { %>
+    <% if (mods != null && !mods.isEmpty()) { %>
+        <% for (Mod mod : mods) { %>
 
-        <div class="card">
+            <div class="card">
+                <div class="card-content">
 
-            <div class="card-content">
+                    <div class="category"><%= mod.getCategory() %></div>
 
-                <div class="category"><%= mod.getCategory() %></div>
+                    <div class="title"><%= mod.getTitle() %></div>
 
-                <div class="title"><%= mod.getTitle() %></div>
+                    <div class="author">👤 <%= mod.getAuthor() %></div>
 
-                <div class="author">👤 <%= mod.getAuthor() %></div>
+                    <div class="downloads">
+                        📥 <%= mod.getDownloads() %> téléchargements
+                    </div>
 
-                <div class="downloads">
-                    📥 <%= mod.getDownloads() %> téléchargements
+                    <a class="review-link"
+                       href="<%= request.getContextPath() %>/reviews?modId=<%= mod.getId() %>">
+                        Voir / ajouter les reviews
+                    </a>
+
                 </div>
-
             </div>
-        </div>
 
+        <% } %>
+    <% } else { %>
+        <p class="empty-message">Aucun mod trouvé.</p>
     <% } %>
 
     </div>
-    <div class="user-info">
-    <i class="bi bi-person-circle"></i>
-    <span>
-        <%= session.getAttribute("user") != null
-              ? session.getAttribute("user") : "Visiteur" %>
-    </span>
-</div>
-<form action="<%= request.getContextPath() %>/LogoutController" method="post">
-    <button type="submit" class="logout-btn">
-        <i class="bi bi-box-arrow-right"></i> Déconnexion
-    </button>
-</form>
-    
+
 </div>
 
 </body>

@@ -3,12 +3,16 @@ C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\e
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\controller\LogoutController.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\controller\ModController.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\controller\ModSubmitController.java
+C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\controller\ReviewController.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\Main.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\model\Mod.java
+C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\model\Review.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\model\User.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\repository\ModRepository.java
+C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\repository\ReviewRepository.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\repository\UserRepository.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\service\ModService.java
+C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\service\ReviewService.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\service\UserService.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\util\AuthentificationUtil.java
 C:\Users\fatima azzahra\eclipse-workspace\GameVerseAcademy\src\main\java\ma\ac\esi\gameverseacademy\util\DBUtil.java
