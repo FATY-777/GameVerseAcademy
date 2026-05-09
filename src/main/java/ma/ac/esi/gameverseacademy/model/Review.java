@@ -10,7 +10,7 @@ public class Review {
     private String comment;
     private Timestamp createdAt;
 
-    public Review() {
+    public Review() {   
     }
 
     public Review(int id, int modId, String username, int rating, String comment, Timestamp createdAt) {
